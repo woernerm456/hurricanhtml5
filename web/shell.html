@@ -27,6 +27,11 @@
     margin-bottom: 8px;
     min-height: 18px;
   }
+  #hint {
+    color: #555;
+    font-size: 12px;
+    margin-top: 8px;
+  }
   canvas#canvas {
     background: #000;
     image-rendering: pixelated;
@@ -40,6 +45,7 @@
 <div id="wrapper">
   <div id="status">Loading Hurrican ...</div>
   <canvas id="canvas" class="emscripten" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+  <div id="hint">Keyboard: arrows/WASD move &amp; jump, Ctrl fire, Shift special, Esc menu &nbsp;|&nbsp; Gamepad: d-pad/stick move, A confirm/jump, B/Back back, Start menu (press any pad button once to connect)</div>
 </div>
 <script>
   var statusElement = document.getElementById('status');

@@ -28,6 +28,10 @@ python3 -m http.server 8000
 - Ctrl / left mouse button: fire
 - Shift: weapon special
 - Enter in menus; Esc: pause menu
+- Gamepad (standard mapping): d-pad or left stick to move, A to confirm /
+  jump, B or Back for back, Start for menu. Browsers only expose the gamepad
+  after you press a button on it once — press any pad button after the game
+  has loaded.
 
 ## Repository layout
 

@@ -377,6 +377,30 @@ static void GameLoopStep() {
             DirectInput.UpdateTastatur();
             DirectInput.UpdateJoysticks();
             // DirectInput.UpdateMaus(false);
+#ifdef __EMSCRIPTEN__
+            // Emscripten's SDL2 never emits SDL_JOYDEVICEADDED for gamepads that
+            // appear after startup (browsers only expose them after a button
+            // press), so poll for newly connected gamepads here. Note:
+            // SDL_NumJoysticks() counts null slots too, so count real pads via
+            // the Gamepad API directly:
+            static int lastGamepadCount = -1;
+            int gamepadCount = EM_ASM_INT({
+                var n = 0;
+                var gps = navigator.getGamepads ? navigator.getGamepads() : [];
+                for (var i = 0; i < gps.length; i++)
+                    if (gps[i] && gps[i].connected) n++;
+                return n;
+            });
+            if (gamepadCount != lastGamepadCount) {
+                lastGamepadCount = gamepadCount;
+                if (gamepadCount > 0) {
+                    Protokoll << "-> Gamepad connected, re-initializing input!\n";
+                    if (!DirectInput.Init()) {
+                        Protokoll << "\n-> Input Initialization Failure ...!\n";
+                    }
+                }
+            }
+#endif
 
             // Soundchannels updaten
             SoundManager.Update();
