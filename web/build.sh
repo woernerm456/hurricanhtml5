@@ -26,10 +26,11 @@ SOURCES=$(find Hurrican/src -name '*.cpp' | sort)
 
 # shellcheck disable=SC2086
 em++ -std=c++17 -O2 \
-    -DUSE_GL2 -DUSE_FBO -DUSE_FAST_RNG -DENABLE_CONSOLE_COMMANDS \
+    -DUSE_GL2 -DUSE_GLES2 -DUSE_FBO -DUSE_FAST_RNG -DENABLE_CONSOLE_COMMANDS \
     -IHurrican/src -IHurrican/src/SDLPort -IHurrican/3rdparty/glm \
     $SOURCES \
     -sUSE_SDL=2 -sUSE_SDL_IMAGE=2 -sUSE_SDL_MIXER=2 \
+    -sSDL2_IMAGE_FORMATS=png,jpg \
     -sSDL2_MIXER_FORMATS=mod,wav,ogg \
     -sUSE_WEBGL2=1 -sMIN_WEBGL_VERSION=2 -sMAX_WEBGL_VERSION=2 \
     -sLEGACY_GL_EMULATION=1 \

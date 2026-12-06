@@ -611,6 +611,16 @@ void DirectGraphicsClass::RendertoBuffer(GLenum PrimitiveType,
     glEnableClientState(GL_COLOR_ARRAY);
     glColorPointer(4, GL_UNSIGNED_BYTE, STRIDE, reinterpret_cast<uint8_t *>(pVertexStreamZeroData) + CLR_OFFSET);
 #elif defined(USE_GL2) || defined(USE_GL3)
+#ifdef __EMSCRIPTEN__
+        // WebGL requires a bound ARRAY_BUFFER for vertex attribs; upload the
+        // client-side vertex stream and use offsets relative to the buffer:
+        static GLuint stream_vbo = 0;
+        if (stream_vbo == 0)
+            glGenBuffers(1, &stream_vbo);
+        glBindBuffer(GL_ARRAY_BUFFER, stream_vbo);
+        glBufferData(GL_ARRAY_BUFFER, PrimitiveCount * STRIDE, pVertexStreamZeroData, GL_STREAM_DRAW);
+        pVertexStreamZeroData = nullptr;
+#endif
         // Enable attributes and uniforms for transfer
         if (is_texture) {
 #if defined(USE_ETC1)

@@ -1266,8 +1266,15 @@ void MenuClass::DoMenu() {
                 AktuellerPunkt = MENUPUNKT_CONTINUEGAME;
                 selected = true;
 
+                // On Emscripten the browser delivers key-up events asynchronously; bound the wait
+                // so a queued key release can never wedge the main thread.
+#ifdef __EMSCRIPTEN__
+                for (int i = 0; i < 200 && DirectInput.AreAllKeysReleased() == false; i++)
+                    DirectInput.UpdateTastatur();
+#else
                 while (DirectInput.AreAllKeysReleased() == false)
                     DirectInput.UpdateTastatur();
+#endif
             }
 
             if (AktuellerPunkt < MENUPUNKT_STARTGAME)

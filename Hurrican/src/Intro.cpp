@@ -41,8 +41,15 @@ IntroClass::IntroClass() {
     Counter = 0.0f;
     SoundManager.LoadSong("intro.it", MUSIC::INTRO);
 
+    // On Emscripten the browser delivers key-up events asynchronously; bound the wait
+    // so a queued key release can never wedge the main thread.
+#ifdef __EMSCRIPTEN__
+    for (int i = 0; i < 200 && DirectInput.AreAllKeysReleased() == false; i++)
+        DirectInput.UpdateTastatur();
+#else
     while (DirectInput.AreAllKeysReleased() == false)
         DirectInput.UpdateTastatur();
+#endif
 
     // Generate a series of lines from the intro text that are split if too long to display:
     for (int line_ctr = 0; line_ctr <= 23; line_ctr++) {
