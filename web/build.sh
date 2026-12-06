@@ -5,14 +5,14 @@
 #   EMSDK=/path/to/emsdk ./web/build.sh
 # or have emcc available in PATH.
 #
-# Output is written to web/build/ (index.html, hurrican.js, hurrican.wasm,
-# hurrican.data). Serve that directory over HTTP (e.g. GitHub Pages) and
-# open index.html.
+# Output is written to docs/ (index.html, hurrican.js, hurrican.wasm,
+# hurrican.data), which is what GitHub Pages serves from the "/docs" path.
+# Serve that directory over HTTP (e.g. GitHub Pages) and open index.html.
 set -e
 
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
-OUT="$ROOT/web/build"
+OUT="$ROOT/docs"
 mkdir -p "$OUT"
 
 if ! command -v em++ >/dev/null 2>&1; then

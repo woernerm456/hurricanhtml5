@@ -9,15 +9,15 @@ entirely in the browser — no installation required.
 
 ## Play
 
-Serve the `web/build/` directory over HTTP and open `index.html`. To play
-directly from GitHub, enable **GitHub Pages** in the repository settings
-(*Settings → Pages → Source: Deploy from a branch → `main` / `/web/build`*);
+Serve the `docs/` directory over HTTP and open `index.html`. To play directly
+from GitHub, enable **GitHub Pages** in the repository settings
+(*Settings → Pages → Source: Deploy from a branch → `main` / `/docs`*);
 the game then runs at <https://woernerm456.github.io/hurricanhtml5/>.
 
 Any static file server works too, for example:
 
 ```sh
-cd web/build
+cd docs
 python3 -m http.server 8000
 # then open http://localhost:8000/
 ```
@@ -38,8 +38,8 @@ python3 -m http.server 8000
 - `web/build.sh` — build script (requires the Emscripten SDK: `emcc` in PATH
   or the `EMSDK` env var)
 - `web/shell.html` — HTML shell template used for the build
-- `web/build/` — prebuilt playable output (`index.html`, `hurrican.js`,
-  `hurrican.wasm`, `hurrican.data` with all game assets)
+- `docs/` — prebuilt playable output served by GitHub Pages (`index.html`,
+  `hurrican.js`, `hurrican.wasm`, `hurrican.data` with all game assets)
 
 ## Rebuilding
 
