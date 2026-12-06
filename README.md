@@ -9,10 +9,12 @@ entirely in the browser — no installation required.
 
 ## Play
 
-Open `web/build/index.html` over HTTP, e.g. via GitHub Pages
-(<https://woernerm456.github.io/hurricanhtml5/>, serving `web/build/`).
+Serve the `web/build/` directory over HTTP and open `index.html`. To play
+directly from GitHub, enable **GitHub Pages** in the repository settings
+(*Settings → Pages → Source: Deploy from a branch → `main` / `/web/build`*);
+the game then runs at <https://woernerm456.github.io/hurricanhtml5/>.
 
-Any static file server works, for example:
+Any static file server works too, for example:
 
 ```sh
 cd web/build
